@@ -1,0 +1,61 @@
+[project]
+name = "nd-ai-agent"
+version = "0.1.0"
+description = "NeuroDynamics AI Agent with RAG and Weather capabilities"
+authors = [
+    { name = "Kaushik Murali", email = "kaushikmkk02@gmail.com" },
+]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.20",
+    "langgraph>=0.0.40",
+    "langsmith>=0.1.0",
+    "streamlit>=1.28.0",
+    "google-generativeai>=0.3.0",
+    "langchain-google-genai>=0.0.2",
+    "pypdf>=3.17.0",
+    "python-dotenv>=1.0.0",
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "requests>=2.31.0",
+    "langchain-qdrant>=0.2.1",
+    "qdrant_client>=1.6.0",
+    "sentence-transformers>=2.2.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.10.0",
+    "langdetect>=1.0.9",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "isort>=5.12.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[tool.setuptools.packages.find]
+where = ["packages"]
+include = ["nd_*"]
+
+
+[tool.setuptools.package-dir]
+"" = "packages"
+
+[tool.black]
+line-length = 88
+target-version = ['py39']
+
+[tool.pytest.ini_options]
+log_file = "pytest.log"
+log_file_mode = "w"
+log_file_level = "INFO"
+filterwarnings = ["ignore:.*:DeprecationWarning:fastcrud"]
+asyncio_mode = "auto"

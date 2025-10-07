@@ -1,0 +1,5 @@
+[project]
+name = "nd-ui-agent" 
+version = "0.1.0"
+description = "Streamlit UI for NeuroDynamics AI"
+requires-python = ">=3.9"
